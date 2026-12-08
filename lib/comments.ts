@@ -76,11 +76,15 @@ export function cleanName(value: string) {
   return name
 }
 
-export function cleanBody(value: string) {
+export function cleanBody(
+  value: string,
+): { ok: true; body: string } | { ok: false; error: string } {
   const body = value.replace(/\u0000/g, "").trim()
-  if (!body) return { error: "Write a comment first." }
-  if (body.length > 800) return { error: "Keep it under 800 characters." }
-  return { body }
+  if (!body) return { ok: false, error: "Write a comment first." }
+  if (body.length > 800) {
+    return { ok: false, error: "Keep it under 800 characters." }
+  }
+  return { ok: true, body }
 }
 
 export function addCommentRecord(slug: string, name: string, body: string) {

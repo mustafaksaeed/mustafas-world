@@ -6,6 +6,7 @@ import {
   addCommentRecord,
   cleanBody,
   cleanName,
+  type CommentResult,
 } from "@/lib/comments"
 import {
   VISITOR_COOKIE,
@@ -73,7 +74,10 @@ function allowComment(ip: string) {
   return true
 }
 
-export async function addComment(slug: string, formData: FormData) {
+export async function addComment(
+  slug: string,
+  formData: FormData,
+): Promise<CommentResult> {
   if (!getEntryBySlug(slug)) {
     return { ok: false as const, error: "That note is not in the log." }
   }
@@ -98,11 +102,11 @@ export async function addComment(slug: string, formData: FormData) {
     return { ok: false as const, error: "Keep the name under 40 characters." }
   }
 
-  const body = cleanBody(String(formData.get("body") ?? ""))
-  if ("error" in body) {
-    return { ok: false as const, error: body.error }
+  const cleaned = cleanBody(String(formData.get("body") ?? ""))
+  if (!cleaned.ok) {
+    return { ok: false, error: cleaned.error }
   }
 
-  const comment = await addCommentRecord(slug, name, body.body)
-  return { ok: true as const, comment }
+  const comment = await addCommentRecord(slug, name, cleaned.body)
+  return { ok: true, comment }
 }
