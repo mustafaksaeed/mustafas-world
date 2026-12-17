@@ -1,27 +1,27 @@
-import type { Metadata } from "next"
-import { Geist_Mono, Nunito, Outfit } from "next/font/google"
-import { SiteFooter } from "@/components/site-footer"
-import { SiteHeader } from "@/components/site-header"
-import "./globals.css"
+import type { Metadata } from "next";
+import { Geist_Mono, Nunito, Outfit } from "next/font/google";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import "./globals.css";
 
 const nunito = Nunito({
   subsets: ["latin"],
   style: ["normal", "italic"],
   variable: "--font-nunito",
-})
+});
 
 const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-outfit",
-})
+});
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
-})
+});
 
 const description =
-  "Phone flips, side hustles, projects, and the lessons Mustafa writes down for anyone following along."
+  "Phone flips, side hustles, projects, and the lessons Mustafa writes down for anyone following along.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mustafas.world"),
@@ -31,12 +31,12 @@ export const metadata: Metadata = {
   },
   description,
   openGraph: {
-    title: "mustafas.world",
+    title: "test",
     description,
     siteName: "mustafas.world",
     type: "website",
   },
-}
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -59,5 +59,5 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteFooter />
       </body>
     </html>
-  )
+  );
 }
