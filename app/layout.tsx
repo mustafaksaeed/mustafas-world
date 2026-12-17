@@ -20,8 +20,7 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
 });
 
-const description =
-  "Phone flips, side hustles, projects, and the lessons Mustafa writes down for anyone following along.";
+const description = "test";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mustafas.world"),
@@ -31,7 +30,7 @@ export const metadata: Metadata = {
   },
   description,
   openGraph: {
-    title: "test",
+    title: "mustafas.world",
     description,
     siteName: "mustafas.world",
     type: "website",
